@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>MITS Portal – Project Documentation</title>
+<style>
+  body { font-family: 'Calibri', sans-serif; font-size: 12pt; color: #1a1a1a; margin: 0; padding: 0; }
+  .page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 25mm 25mm 20mm 30mm; box-sizing: border-box; }
+  h1 { font-size: 26pt; color: #1a237e; text-align: center; margin-bottom: 4pt; font-family: 'Calibri', sans-serif; }
+  h2 { font-size: 16pt; color: #1a237e; border-bottom: 2px solid #1a237e; padding-bottom: 4pt; margin-top: 24pt; margin-bottom: 10pt; }
+  h3 { font-size: 13pt; color: #1565c0; margin-top: 16pt; margin-bottom: 6pt; }
+  h4 { font-size: 12pt; color: #0d47a1; margin-top: 12pt; margin-bottom: 4pt; }
+  p { margin: 6pt 0; line-height: 1.6; text-align: justify; }
+  ul, ol { margin: 6pt 0 6pt 20pt; line-height: 1.7; }
+  li { margin-bottom: 3pt; }
+  table { width: 100%; border-collapse: collapse; margin: 12pt 0; font-size: 11pt; }
+  th { background: #1a237e; color: white; padding: 8pt 10pt; text-align: left; font-weight: bold; }
+  td { padding: 7pt 10pt; border: 1px solid #c5cae9; }
+  tr:nth-child(even) td { background: #e8eaf6; }
+  .cover { text-align: center; padding: 60pt 0 40pt; }
+  .cover-subtitle { font-size: 14pt; color: #3949ab; margin: 8pt 0; }
+  .cover-meta { font-size: 11pt; color: #555; margin: 4pt 0; }
+  .cover-badge { display: inline-block; background: #1a237e; color: white; padding: 6pt 16pt; border-radius: 20pt; font-size: 11pt; margin: 16pt 4pt 0; }
+  .cover-logo { font-size: 60pt; margin-bottom: 16pt; }
+  .divider { border: none; border-top: 1px solid #c5cae9; margin: 20pt 0; }
+  .highlight-box { background: #e8eaf6; border-left: 4pt solid #1a237e; padding: 10pt 14pt; margin: 12pt 0; border-radius: 0 6pt 6pt 0; }
+  .warning-box { background: #fff3e0; border-left: 4pt solid #ff6f00; padding: 10pt 14pt; margin: 12pt 0; border-radius: 0 6pt 6pt 0; }
+  .success-box { background: #e8f5e9; border-left: 4pt solid #00897b; padding: 10pt 14pt; margin: 12pt 0; border-radius: 0 6pt 6pt 0; }
+  code { font-family: 'Courier New', monospace; background: #f5f5f5; padding: 1pt 5pt; border-radius: 3pt; font-size: 10pt; color: #c62828; }
+  .code-block { background: #1a1a2e; color: #e8eaf6; padding: 12pt; border-radius: 6pt; font-family: 'Courier New', monospace; font-size: 10pt; margin: 10pt 0; white-space: pre; overflow-x: auto; }
+  .toc-item { display: flex; justify-content: space-between; padding: 3pt 0; border-bottom: 1px dotted #c5cae9; }
+  .toc-item a { color: #1a237e; text-decoration: none; }
+  .toc-num { color: #888; }
+  .page-break { page-break-before: always; }
+  .center { text-align: center; }
+  .tag { display: inline-block; background: #e8eaf6; color: #1a237e; padding: 2pt 8pt; border-radius: 10pt; font-size: 10pt; margin: 2pt; }
+  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin: 10pt 0; }
+  .feature-card { background: #f8f9ff; border: 1px solid #c5cae9; border-radius: 6pt; padding: 10pt; }
+  .feature-card h4 { margin: 0 0 4pt; color: #1a237e; font-size: 11pt; }
+  .feature-card p { margin: 0; font-size: 10pt; color: #444; }
+  @media print { .page { margin: 0; padding: 20mm 20mm 15mm 25mm; } }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-logo">🎓</div>
+    <h1>MITS Student Portal</h1>
+    <p class="cover-subtitle">Reimagining the MITS Gwalior College Website</p>
+    <p class="cover-subtitle">A Modern, Student-Centric Web Application</p>
+    <hr class="divider" />
+    <p class="cover-meta"><strong>Project Title:</strong> PS 2 – Reimagine MITS Portal</p>
+    <p class="cover-meta"><strong>Institution:</strong> Madhav Institute of Technology & Science, Gwalior (M.P.)</p>
+    <p class="cover-meta"><strong>Reference Website:</strong> https://web.mitsgwalior.in</p>
+    <p class="cover-meta"><strong>Technology Stack:</strong> React.js, Vite, CSS3, Framer Motion, Lucide React</p>
+    <p class="cover-meta"><strong>Year:</strong> 2026</p>
+    <div>
+      <span class="cover-badge">React 19</span>
+      <span class="cover-badge">Vite 8</span>
+      <span class="cover-badge">Responsive</span>
+      <span class="cover-badge">Dark Mode</span>
+      <span class="cover-badge">AI Chatbot</span>
+    </div>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="page page-break">
+  <h2>Table of Contents</h2>
+  <div class="toc-item"><a href="#s1">1. Project Overview</a><span class="toc-num">3</span></div>
+  <div class="toc-item"><a href="#s2">2. Problem Statement</a><span class="toc-num">3</span></div>
+  <div class="toc-item"><a href="#s3">3. Objectives</a><span class="toc-num">4</span></div>
+  <div class="toc-item"><a href="#s4">4. Technology Stack</a><span class="toc-num">4</span></div>
+  <div class="toc-item"><a href="#s5">5. Project Structure</a><span class="toc-num">5</span></div>
+  <div class="toc-item"><a href="#s6">6. Features & Modules</a><span class="toc-num">6</span></div>
+  <div class="toc-item"><a href="#s7">7. UI/UX Design Decisions</a><span class="toc-num">10</span></div>
+  <div class="toc-item"><a href="#s8">8. Component Architecture</a><span class="toc-num">11</span></div>
+  <div class="toc-item"><a href="#s9">9. State Management</a><span class="toc-num">12</span></div>
+  <div class="toc-item"><a href="#s10">10. Responsive Design</a><span class="toc-num">13</span></div>
+  <div class="toc-item"><a href="#s11">11. Performance Optimizations</a><span class="toc-num">13</span></div>
+  <div class="toc-item"><a href="#s12">12. Improvements Over Existing Website</a><span class="toc-num">14</span></div>
+  <div class="toc-item"><a href="#s13">13. Installation & Setup</a><span class="toc-num">15</span></div>
+  <div class="toc-item"><a href="#s14">14. Future Enhancements</a><span class="toc-num">16</span></div>
+  <div class="toc-item"><a href="#s15">15. Conclusion</a><span class="toc-num">17</span></div>
+</div>
+
+<!-- SECTION 1 & 2 -->
+<div class="page page-break">
+  <h2 id="s1">1. Project Overview</h2>
+  <p>The <strong>MITS Student Portal</strong> is a complete redesign and redevelopment of the official Madhav Institute of Technology & Science (MITS) Gwalior website. The project was undertaken as part of <strong>Problem Statement 2 (PS 2)</strong> — "Reimagine MITS Portal: Designing a Student-Centric College Website."</p>
+  <p>The existing MITS website at <code>https://web.mitsgwalior.in</code> suffers from poor navigation, scattered content, outdated design, and low usability. Students struggle to find academic resources, course schemes, timetables, and important notices. The goal of this project is to build a <strong>modern, fast, intuitive, and visually appealing</strong> platform that solves real student problems.</p>
+  <div class="highlight-box">
+    <strong>Key Goal:</strong> The final product should feel like a modern tech platform rather than a traditional college website — prioritizing speed, clarity, and intelligent user experience.
+  </div>
+  <p>The portal is built as a <strong>Single Page Application (SPA)</strong> using React.js with Vite as the build tool. It features smooth animations, dark/light mode, a personalized dashboard, AI chatbot, CGPA calculator, campus navigator, and much more — all fully responsive across mobile, tablet, and desktop.</p>
+
+  <h2 id="s2">2. Problem Statement</h2>
+  <p>College websites are a primary source of academic and institutional information for students. However, the existing MITS portal has several critical issues:</p>
+
+  <h3>2.1 Issues with the Existing Website</h3>
+  <table>
+    <tr><th>#</th><th>Problem</th><th>Impact on Students</th></tr>
+    <tr><td>1</td><td>Poor navigation structure</td><td>Students cannot find resources quickly</td></tr>
+    <tr><td>2</td><td>Scattered content across multiple pages</td><td>Wastes time, causes frustration</td></tr>
+    <tr><td>3</td><td>No mobile-responsive design</td><td>Unusable on smartphones</td></tr>
+    <tr><td>4</td><td>Outdated visual design (pre-2010 style)</td><td>Poor first impression, low engagement</td></tr>
+    <tr><td>5</td><td>No search functionality</td><td>Cannot search for syllabus, notes, etc.</td></tr>
+    <tr><td>6</td><td>No dark mode</td><td>Eye strain during night-time use</td></tr>
+    <tr><td>7</td><td>No personalization</td><td>Same content for all students regardless of branch/sem</td></tr>
+    <tr><td>8</td><td>Announcements buried in text</td><td>Students miss important notices</td></tr>
+    <tr><td>9</td><td>No CGPA/GPA calculator</td><td>Students use external tools</td></tr>
+    <tr><td>10</td><td>Slow loading, unoptimized assets</td><td>High bounce rate, poor experience</td></tr>
+  </table>
+
+  <h3>2.2 Target Users</h3>
+  <ul>
+    <li><strong>Current Students</strong> — Need quick access to syllabus, timetables, results, and notices</li>
+    <li><strong>Prospective Students</strong> — Need admission info, department details, and campus overview</li>
+    <li><strong>Faculty & Staff</strong> — Need to publish announcements and resources</li>
+    <li><strong>Parents</strong> — Need contact info, fee structure, and academic calendar</li>
+    <li><strong>Alumni</strong> — Need to stay connected with the institution</li>
+  </ul>
+</div>
+
+<!-- SECTION 3 & 4 -->
+<div class="page page-break">
+  <h2 id="s3">3. Objectives</h2>
+  <h3>3.1 Primary Objectives</h3>
+  <ol>
+    <li>Design and develop a <strong>fully responsive</strong> modern college portal (mobile, tablet, desktop)</li>
+    <li>Implement <strong>clear UI/UX hierarchy</strong> with intuitive navigation</li>
+    <li>Provide <strong>quick access</strong> to academic resources — syllabus, timetables, PYQs, notes</li>
+    <li>Build a <strong>personalized dashboard</strong> based on student's branch and semester</li>
+    <li>Implement <strong>dark/light mode</strong> with smooth transitions</li>
+    <li>Create an <strong>AI-powered chatbot</strong> for instant query resolution</li>
+    <li>Build a functional <strong>CGPA/SGPA calculator</strong></li>
+    <li>Display <strong>announcements and notices</strong> in a structured, tagged card layout</li>
+    <li>Add a <strong>campus navigator</strong> with interactive map</li>
+    <li>Implement <strong>bookmark system</strong> for saving notices and resources</li>
+  </ol>
+
+  <h3>3.2 Secondary Objectives</h3>
+  <ul>
+    <li>Implement scroll-based reveal animations for engaging UX</li>
+    <li>Add smart global search with auto-suggestions</li>
+    <li>Build notification system with bell icon and unread count</li>
+    <li>Create academic timeline / calendar visualization</li>
+    <li>Ensure semantic HTML for accessibility and SEO</li>
+    <li>Optimize performance (lazy loading, minimal bundle size)</li>
+  </ul>
+
+  <h2 id="s4">4. Technology Stack</h2>
+  <table>
+    <tr><th>Category</th><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td>Frontend Framework</td><td>React.js</td><td>19.2.4</td><td>Component-based UI development</td></tr>
+    <tr><td>Build Tool</td><td>Vite</td><td>8.0.3</td><td>Fast dev server & optimized builds</td></tr>
+    <tr><td>Routing</td><td>React Router DOM</td><td>7.13.2</td><td>Client-side navigation (SPA)</td></tr>
+    <tr><td>Animation</td><td>Framer Motion</td><td>12.38.0</td><td>Smooth UI animations & transitions</td></tr>
+    <tr><td>Icons</td><td>Lucide React</td><td>1.7.0</td><td>Consistent icon library</td></tr>
+    <tr><td>Styling</td><td>CSS3 (Custom)</td><td>—</td><td>Custom design system with CSS variables</td></tr>
+    <tr><td>Fonts</td><td>Google Fonts</td><td>—</td><td>Inter (body) + Poppins (headings)</td></tr>
+    <tr><td>State Management</td><td>React Context API</td><td>—</td><td>Global state (theme, user prefs, bookmarks)</td></tr>
+    <tr><td>Storage</td><td>localStorage</td><td>—</td><td>Persist user preferences across sessions</td></tr>
+    <tr><td>Language</td><td>JavaScript (JSX)</td><td>ES2022+</td><td>Application logic</td></tr>
+    <tr><td>Package Manager</td><td>npm</td><td>—</td><td>Dependency management</td></tr>
+  </table>
+
+  <h3>4.1 Why React + Vite?</h3>
+  <ul>
+    <li><strong>React</strong> enables component reusability, making it easy to build and maintain complex UIs</li>
+    <li><strong>Vite</strong> provides near-instant HMR (Hot Module Replacement) and extremely fast builds compared to Create React App</li>
+    <li><strong>Context API</strong> is sufficient for this project's state needs without the overhead of Redux</li>
+    <li><strong>CSS Variables</strong> enable seamless dark/light mode switching without JavaScript overhead</li>
+    <li><strong>Lucide React</strong> provides tree-shakeable SVG icons with consistent design</li>
+  </ul>
+</div>
+
+<!-- SECTION 5 -->
+<div class="page page-break">
+  <h2 id="s5">5. Project Structure</h2>
+  <p>The project follows a clean, modular folder structure for maintainability and scalability:</p>
+  <div class="code-block">mits-portal/
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── assets/
+│   │   └── hero.png
+│   ├── components/
+│   │   ├── Navbar.jsx          ← Sticky nav with mega menu, search, notifications
+│   │   ├── Hero.jsx            ← Full-screen hero with animated text
+│   │   ├── About.jsx           ← About section with animated stats counter
+│   │   ├── Dashboard.jsx       ← Personalized student dashboard
+│   │   ├── Academics.jsx       ← Branch/semester scheme accordion
+│   │   ├── Departments.jsx     ← Department cards with hover effects
+│   │   ├── Announcements.jsx   ← Tagged notice cards with bookmarks
+│   │   ├── Resources.jsx       ← Filterable resource library
+│   │   ├── Timeline.jsx        ← Academic calendar timeline
+│   │   ├── CGPACalculator.jsx  ← SGPA + CGPA calculator
+│   │   ├── CampusNavigator.jsx ← Interactive campus map
+│   │   ├── Contact.jsx         ← Contact form + map embed
+│   │   ├── Footer.jsx          ← Footer with links and socials
+│   │   ├── ChatBot.jsx         ← AI rule-based chatbot
+│   │   └── FloatingActions.jsx ← Floating quick-action button
+│   ├── context/
+│   │   └── AppContext.jsx      ← Global state (theme, user, bookmarks)
+│   ├── data/
+│   │   └── mitsData.js         ← All static data (departments, schemes, etc.)
+│   ├── hooks/
+│   │   └── useScrollReveal.js  ← Intersection Observer scroll animation hook
+│   ├── App.jsx                 ← Root component, section assembly
+│   ├── App.css                 ← Component-specific styles
+│   ├── index.css               ← Global styles, CSS variables, utilities
+│   └── main.jsx                ← React DOM entry point
+├── index.html                  ← HTML shell with Google Fonts
+├── vite.config.js              ← Vite configuration
+└── package.json                ← Dependencies and scripts</div>
+
+  <h3>5.1 Data Architecture</h3>
+  <p>All application data is centralized in <code>src/data/mitsData.js</code>. This includes:</p>
+  <table>
+    <tr><th>Export</th><th>Type</th><th>Description</th></tr>
+    <tr><td><code>departments</code></td><td>Array</td><td>12 departments with name, icon, students, faculty, HOD, color</td></tr>
+    <tr><td><code>schemes</code></td><td>Object</td><td>Semester-wise subjects for CSE, IT, ME branches</td></tr>
+    <tr><td><code>announcements</code></td><td>Array</td><td>8 notices with tags, urgency flags, dates</td></tr>
+    <tr><td><code>resources</code></td><td>Array</td><td>8 downloadable resources (PYQ, Notes, Lab Manuals, Placement)</td></tr>
+    <tr><td><code>timeline</code></td><td>Array</td><td>8 academic calendar events with types and dates</td></tr>
+    <tr><td><code>stats</code></td><td>Array</td><td>6 institutional statistics with numeric values</td></tr>
+    <tr><td><code>alumni</code></td><td>Array</td><td>5 notable alumni with roles and organizations</td></tr>
+    <tr><td><code>facilities</code></td><td>Array</td><td>8 campus facilities with descriptions</td></tr>
+    <tr><td><code>leadership</code></td><td>Array</td><td>4 key leadership profiles</td></tr>
+    <tr><td><code>faculty</code></td><td>Array</td><td>12 faculty members across departments</td></tr>
+    <tr><td><code>faqs</code></td><td>Array</td><td>5 frequently asked questions</td></tr>
+    <tr><td><code>collegeInfo</code></td><td>Object</td><td>Core institutional information</td></tr>
+  </table>
+</div>
+
+<!-- SECTION 6 -->
+<div class="page page-break">
+  <h2 id="s6">6. Features & Modules</h2>
+
+  <h3>6.1 Sticky Navigation Bar</h3>
+  <p>The navbar is one of the most critical components. It is <strong>fixed at the top</strong> and changes appearance based on scroll position:</p>
+  <ul>
+    <li><strong>Hero state (top of page):</strong> Transparent background with white text — blends with the dark hero section</li>
+    <li><strong>Scrolled state:</strong> Solid card background with theme-aware text (dark in light mode, light in dark mode)</li>
+    <li><strong>Mega Menu:</strong> Hover-triggered dropdown for Academics and Departments with icon-labeled sub-links</li>
+    <li><strong>Smart Search:</strong> Expandable search bar with real-time auto-suggestions filtered from a predefined list</li>
+    <li><strong>Notification Bell:</strong> Shows unread count badge; clicking opens a dropdown with recent notices and marks all as read</li>
+    <li><strong>Dark Mode Toggle:</strong> Sun/Moon icon that switches the entire theme instantly</li>
+    <li><strong>Mobile Hamburger Menu:</strong> Collapses all nav items into a full-width dropdown on screens below 900px</li>
+  </ul>
+
+  <h3>6.2 Hero Section</h3>
+  <p>The hero is a full-viewport-height section with a rich visual design:</p>
+  <ul>
+    <li><strong>Animated gradient background</strong> — deep blue to teal gradient with floating blur orbs</li>
+    <li><strong>Grid overlay</strong> — subtle dot/line grid for depth</li>
+    <li><strong>Rotating word animation</strong> — cycles through "Innovation", "Excellence", "Technology", "Future" with fade transitions</li>
+    <li><strong>NAAC badge</strong> — animated green pulse dot with "NAAC Accredited A++ | Deemed University" text</li>
+    <li><strong>CTA Buttons</strong> — "Explore Academics" (accent) and "Student Resources" (glass) with hover lift effects</li>
+    <li><strong>Quick Access Cards</strong> — 4 glassmorphism cards for Schemes/Syllabus, Timetable, Notices, Results</li>
+    <li><strong>Scroll indicator</strong> — animated bouncing chevron at the bottom</li>
+  </ul>
+
+  <h3>6.3 About Section</h3>
+  <ul>
+    <li>Two-column layout: text on left, visual card on right</li>
+    <li><strong>Animated CountUp stats</strong> — numbers count up from 0 when scrolled into view (8,500+ students, 450+ faculty, 92% placement, etc.)</li>
+    <li>Floating accent cards showing NAAC A++ and student count</li>
+    <li>Highlight chips: NAAC A++ Accredited, Deemed University, NBA Accredited, NIRF Ranked</li>
+    <li>6-column stats grid with hover lift effect</li>
+    <li><strong>Scroll reveal animation</strong> — text and visual fade in from sides when entering viewport</li>
+  </ul>
+
+  <h3>6.4 Personalized Dashboard</h3>
+  <p>This is a standout feature that personalizes the experience for each student:</p>
+  <ul>
+    <li><strong>Setup flow:</strong> First-time users select their branch (CSE/IT/ME) and semester (1–8)</li>
+    <li>Preferences are saved to <code>localStorage</code> and persist across sessions</li>
+    <li><strong>Dashboard view</strong> shows three cards side by side:
+      <ul>
+        <li><em>Your Subjects</em> — lists all subjects for the selected branch + semester</li>
+        <li><em>Latest Notices</em> — shows 3 most recent announcements with color-coded dots</li>
+        <li><em>Relevant Resources</em> — shows resources filtered by the student's branch</li>
+      </ul>
+    </li>
+    <li>"Change Branch/Sem" button to reset preferences</li>
+  </ul>
+
+  <h3>6.5 Academics / Schemes Section</h3>
+  <ul>
+    <li><strong>Branch filter buttons</strong> — CSE, IT, ME (more coming soon)</li>
+    <li><strong>Accordion UI</strong> — each semester expands to show all subjects in a responsive grid</li>
+    <li>Each semester shows subject count badge and a PDF download button</li>
+    <li>Subject chips with BookOpen icon for visual clarity</li>
+    <li>Quick action buttons: Download Full Scheme, View Timetable, Exam Schedule, Academic Calendar</li>
+    <li>Active branch is remembered from the Dashboard personalization</li>
+  </ul>
+</div>
+
+<div class="page page-break">
+  <h3>6.6 Departments Section</h3>
+  <ul>
+    <li>4-column responsive grid (3 on tablet, 2 on mobile, 1 on small mobile)</li>
+    <li>Each card shows: department icon, short name, full name, student count, faculty count, establishment year</li>
+    <li><strong>Hover effects:</strong> card lifts, colored bottom bar slides in, arrow icon shifts right</li>
+    <li>Each department has a unique accent color (CSS custom property <code>--dept-color</code>)</li>
+    <li>12 departments covered: CSE, IT, ME, CE, EE, EC, CH, ARCH, MBA, BT, AUTO, MC</li>
+    <li>Scroll reveal animation on the entire grid</li>
+  </ul>
+
+  <h3>6.7 Announcements / Notices Section</h3>
+  <ul>
+    <li>2-column card grid (1 column on mobile)</li>
+    <li><strong>Tags:</strong> Exam (red), Event (blue), Placement (green), Result (orange), Important (orange), Recruitment (blue)</li>
+    <li><strong>Urgent ribbon</strong> — diagonal red banner on urgent notices</li>
+    <li><strong>Bookmark button</strong> — save any notice; bookmarks persist in localStorage</li>
+    <li>"View All Notices" toggle to show all 8 announcements (default shows 4)</li>
+    <li>Date display with Calendar icon</li>
+    <li>Scroll reveal animation on the grid</li>
+  </ul>
+
+  <h3>6.8 Student Resources Section</h3>
+  <ul>
+    <li><strong>Search bar</strong> — real-time filter by resource title</li>
+    <li><strong>Category filter:</strong> All, PYQ, Notes, Lab Manual, Placement</li>
+    <li><strong>Branch filter:</strong> All, CSE, IT, ME</li>
+    <li>Resource cards show: category icon, title, branch badge, semester badge, file size, download count</li>
+    <li>Download button on each card</li>
+    <li>Bookmark button to save resources</li>
+    <li>"No results" empty state when filters return nothing</li>
+    <li>Auto-fill grid with <code>minmax(260px, 1fr)</code> for fluid layout</li>
+  </ul>
+
+  <h3>6.9 Academic Timeline / Calendar</h3>
+  <ul>
+    <li>Alternating left-right timeline layout (single column on mobile)</li>
+    <li>Vertical gradient line connecting all events</li>
+    <li>Circular emoji dots for each event type (exam 📝, event 🎉, result 🏆, deadline ⏰)</li>
+    <li>Color-coded cards with left border matching event type color</li>
+    <li>8 upcoming events from April to June 2026</li>
+    <li>Hover lift effect on each card</li>
+  </ul>
+
+  <h3>6.10 CGPA / GPA Calculator</h3>
+  <p>A fully functional dual calculator — one of the most useful tools for students:</p>
+  <h4>SGPA Calculator:</h4>
+  <ul>
+    <li>Add unlimited subjects with name, grade (O/A+/A/B+/B/C/F), and credits</li>
+    <li>Grade points: O=10, A+=9, A=8, B+=7, B=6, C=5, F=0</li>
+    <li>Calculates weighted SGPA on click</li>
+    <li>Result card shows SGPA value + performance label (Outstanding/Good/Average/Needs Improvement)</li>
+    <li>Color-coded result (green for ≥9, blue for ≥7, orange for ≥5, red below)</li>
+  </ul>
+  <h4>CGPA Calculator:</h4>
+  <ul>
+    <li>Add SGPA and total credits for each semester</li>
+    <li>Calculates weighted CGPA across all semesters</li>
+    <li>Same color-coded result display</li>
+    <li>Add/remove rows dynamically</li>
+  </ul>
+
+  <h3>6.11 Campus Navigator</h3>
+  <ul>
+    <li>Visual campus map with gradient background representing the MITS campus</li>
+    <li>8 interactive pin markers: Main Building, CSE/IT Block, Library, Mechanical Block, Boys Hostel, Girls Hostel, Sports Complex, Canteen</li>
+    <li>Hover tooltip on each pin showing location name and description</li>
+    <li>SVG dashed road lines overlaid on the map</li>
+    <li>Sidebar list of all locations with icons and descriptions</li>
+    <li>Responsive: map stacks above list on mobile</li>
+  </ul>
+</div>
+
+<div class="page page-break">
+  <h3>6.12 Contact Section</h3>
+  <ul>
+    <li>Two-column layout: contact info on left, form on right</li>
+    <li>Contact info: address (MapPin icon), phone (Phone icon), email (Mail icon)</li>
+    <li>Embedded Google Maps iframe showing MITS location</li>
+    <li><strong>Contact form</strong> with fields: Name, Email, Subject, Message</li>
+    <li>Client-side validation with inline error messages</li>
+    <li>Success state with animated checkmark after submission</li>
+    <li>"Send Another" button to reset the form</li>
+  </ul>
+
+  <h3>6.13 AI Chatbot Assistant</h3>
+  <p>A rule-based conversational assistant that answers common student queries:</p>
+  <ul>
+    <li>Floating chat button (bottom-right) with green online pulse indicator</li>
+    <li>Smooth open/close animation</li>
+    <li>Handles queries about: syllabus, timetable, exams, results, CGPA, placement, notes, PYQs, contact, fees, admission, hostel, scholarships</li>
+    <li>Typing indicator (animated dots) before bot response</li>
+    <li>Quick suggestion chips: "3rd sem syllabus CSE", "Exam schedule", "CGPA calculator", "Placement info", "Contact details"</li>
+    <li>Auto-scroll to latest message</li>
+    <li>Enter key support for sending messages</li>
+    <li>Distinct bubble styles for user (blue) and bot (card background)</li>
+  </ul>
+
+  <h3>6.14 Floating Action Button</h3>
+  <ul>
+    <li>Fixed bottom-right orange FAB with lightning bolt icon</li>
+    <li>Expands to show 4 quick-action items: Syllabus, CGPA Calc, Saved (bookmark count), Notices</li>
+    <li>Each item has a unique color and scrolls to the relevant section</li>
+    <li>Smooth expand/collapse animation</li>
+    <li>Rotates to X when open</li>
+  </ul>
+
+  <h3>6.15 Footer</h3>
+  <ul>
+    <li>Dark background (deep navy) with 4-column grid</li>
+    <li>Brand column: logo, description, social links (Website, Share, Email, Portal)</li>
+    <li>Quick Links, Academics, and Resources columns with anchor navigation</li>
+    <li>Bottom bar: copyright + Privacy Policy / Terms / Sitemap links</li>
+    <li>Scroll-to-top button (fixed bottom-right of footer)</li>
+    <li>Responsive: 2 columns on tablet, 1 column on mobile</li>
+  </ul>
+
+  <h2 id="s7">7. UI/UX Design Decisions</h2>
+
+  <h3>7.1 Design System</h3>
+  <p>The entire design is built on a <strong>CSS custom properties (variables) design system</strong> defined in <code>index.css</code>:</p>
+  <table>
+    <tr><th>Variable</th><th>Light Mode</th><th>Dark Mode</th><th>Usage</th></tr>
+    <tr><td><code>--primary</code></td><td>#1a237e</td><td>#1a237e</td><td>Main brand color (deep blue)</td></tr>
+    <tr><td><code>--accent</code></td><td>#ff6f00</td><td>#ff6f00</td><td>CTA buttons, highlights</td></tr>
+    <tr><td><code>--secondary</code></td><td>#00897b</td><td>#00897b</td><td>Success states, branch filter</td></tr>
+    <tr><td><code>--bg</code></td><td>#f8faff</td><td>#0a0e27</td><td>Page background</td></tr>
+    <tr><td><code>--bg-card</code></td><td>#ffffff</td><td>#111530</td><td>Card backgrounds</td></tr>
+    <tr><td><code>--text</code></td><td>#1a1a2e</td><td>#e8eaf6</td><td>Body text</td></tr>
+    <tr><td><code>--border</code></td><td>#e5e7eb</td><td>#1e2a5e</td><td>Card borders, dividers</td></tr>
+  </table>
+
+  <h3>7.2 Typography</h3>
+  <ul>
+    <li><strong>Body font:</strong> Inter — clean, highly legible sans-serif for body text and UI elements</li>
+    <li><strong>Heading font:</strong> Poppins — geometric, modern sans-serif for headings and titles</li>
+    <li>Font sizes use <code>clamp()</code> for fluid responsive scaling</li>
+    <li>Font weights: 400 (body), 500 (medium), 600 (semibold), 700 (bold), 800 (extrabold)</li>
+  </ul>
+
+  <h3>7.3 Color Philosophy</h3>
+  <ul>
+    <li><strong>Primary (Deep Blue #1a237e):</strong> Trust, academia, professionalism</li>
+    <li><strong>Accent (Orange #ff6f00):</strong> Energy, action, CTAs</li>
+    <li><strong>Secondary (Teal #00897b):</strong> Success, growth, positive states</li>
+    <li>Alternating section backgrounds (white/light-blue) create visual rhythm</li>
+  </ul>
+</div>
+
+<div class="page page-break">
+  <h2 id="s8">8. Component Architecture</h2>
+
+  <h3>8.1 Component Hierarchy</h3>
+  <div class="code-block">App
+└── AppProvider (Context)
+    └── AppContent
+        ├── Navbar
+        ├── main
+        │   ├── Hero
+        │   ├── About
+        │   │   └── CountUp (sub-component)
+        │   ├── Dashboard
+        │   ├── Academics
+        │   ├── Departments
+        │   ├── Announcements
+        │   ├── Resources
+        │   ├── Timeline
+        │   ├── CGPACalculator
+        │   ├── CampusNavigator
+        │   └── Contact
+        ├── Footer
+        ├── ChatBot
+        └── FloatingActions</div>
+
+  <h3>8.2 Key Component Details</h3>
+  <table>
+    <tr><th>Component</th><th>Lines</th><th>Key Hooks Used</th><th>External Data</th></tr>
+    <tr><td>Navbar</td><td>~130</td><td>useState, useEffect, useRef, useApp</td><td>—</td></tr>
+    <tr><td>Hero</td><td>~70</td><td>useState, useEffect</td><td>—</td></tr>
+    <tr><td>About</td><td>~80</td><td>useState, useEffect, useRef, useScrollReveal</td><td>stats</td></tr>
+    <tr><td>Dashboard</td><td>~100</td><td>useState, useApp</td><td>schemes, announcements, resources</td></tr>
+    <tr><td>Academics</td><td>~70</td><td>useState, useApp</td><td>schemes</td></tr>
+    <tr><td>Departments</td><td>~50</td><td>useState, useScrollReveal</td><td>departments</td></tr>
+    <tr><td>Announcements</td><td>~65</td><td>useState, useApp, useScrollReveal</td><td>announcements</td></tr>
+    <tr><td>Resources</td><td>~80</td><td>useState, useApp</td><td>resources</td></tr>
+    <tr><td>Timeline</td><td>~40</td><td>—</td><td>timeline</td></tr>
+    <tr><td>CGPACalculator</td><td>~110</td><td>useState</td><td>—</td></tr>
+    <tr><td>CampusNavigator</td><td>~55</td><td>—</td><td>—</td></tr>
+    <tr><td>Contact</td><td>~90</td><td>useState</td><td>—</td></tr>
+    <tr><td>ChatBot</td><td>~100</td><td>useState, useRef, useEffect</td><td>—</td></tr>
+    <tr><td>FloatingActions</td><td>~40</td><td>useState, useApp</td><td>—</td></tr>
+    <tr><td>Footer</td><td>~60</td><td>—</td><td>—</td></tr>
+  </table>
+
+  <h3>8.3 Custom Hook: useScrollReveal</h3>
+  <p>A reusable hook that uses the <strong>Intersection Observer API</strong> to trigger CSS animations when elements enter the viewport:</p>
+  <div class="code-block">export function useScrollReveal(options = {}) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        el.classList.add('revealed');  // triggers CSS transition
+        observer.unobserve(el);        // fires only once
+      }
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return ref;
+}</div>
+  <p>Elements start with <code>opacity: 0; transform: translateY(32px)</code> and transition to <code>opacity: 1; transform: translateY(0)</code> when the <code>revealed</code> class is added.</p>
+
+  <h2 id="s9">9. State Management</h2>
+  <h3>9.1 AppContext</h3>
+  <p>All global state is managed through a single React Context (<code>AppContext</code>):</p>
+  <table>
+    <tr><th>State</th><th>Type</th><th>Persisted</th><th>Description</th></tr>
+    <tr><td>darkMode</td><td>boolean</td><td>✅ localStorage</td><td>Current theme (dark/light)</td></tr>
+    <tr><td>userBranch</td><td>string</td><td>✅ localStorage</td><td>Student's selected branch (CSE/IT/ME)</td></tr>
+    <tr><td>userSem</td><td>string</td><td>✅ localStorage</td><td>Student's selected semester (1–8)</td></tr>
+    <tr><td>bookmarks</td><td>array</td><td>✅ localStorage</td><td>Saved notices and resources</td></tr>
+    <tr><td>notifications</td><td>array</td><td>❌ in-memory</td><td>Bell notifications with read status</td></tr>
+  </table>
+
+  <h3>9.2 Theme Switching</h3>
+  <p>Dark mode is implemented via a <code>data-theme</code> attribute on <code>document.documentElement</code>. CSS variables are redefined under <code>[data-theme="dark"]</code>, so the entire UI updates instantly without any JavaScript color manipulation:</p>
+  <div class="code-block">useEffect(() => {
+  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+  localStorage.setItem('mits-theme', darkMode ? 'dark' : 'light');
+}, [darkMode]);</div>
+</div>
+
+<div class="page page-break">
+  <h2 id="s10">10. Responsive Design</h2>
+  <p>The portal is built <strong>mobile-first</strong> and tested across all screen sizes:</p>
+  <table>
+    <tr><th>Breakpoint</th><th>Target Devices</th><th>Key Layout Changes</th></tr>
+    <tr><td>&lt; 480px</td><td>Small phones</td><td>Single column everything, smaller hero text, 2-col quick access</td></tr>
+    <tr><td>480px – 768px</td><td>Phones</td><td>2-col quick access, 1-col announcements, stacked contact</td></tr>
+    <tr><td>768px – 900px</td><td>Large phones / small tablets</td><td>2-col departments, 1-col dashboard, stacked about</td></tr>
+    <tr><td>900px – 1024px</td><td>Tablets</td><td>3-col departments, 2-col stats, hidden desktop nav</td></tr>
+    <tr><td>&gt; 1024px</td><td>Desktops</td><td>Full layout: 4-col departments, 6-col stats, side-by-side everything</td></tr>
+  </table>
+
+  <h3>10.1 Mobile Navigation</h3>
+  <ul>
+    <li>Desktop nav links hidden below 900px</li>
+    <li>Hamburger button appears on mobile</li>
+    <li>Full-width dropdown menu with all nav items</li>
+    <li>Clicking any item closes the menu and scrolls to section</li>
+  </ul>
+
+  <h3>10.2 Fluid Typography</h3>
+  <p>Key text sizes use CSS <code>clamp()</code> to scale smoothly between breakpoints:</p>
+  <ul>
+    <li>Hero title: <code>clamp(32px, 6vw, 68px)</code></li>
+    <li>Section titles: <code>clamp(28px, 4vw, 40px)</code></li>
+    <li>Hero description: <code>clamp(15px, 2vw, 18px)</code></li>
+  </ul>
+
+  <h2 id="s11">11. Performance Optimizations</h2>
+
+  <h3>11.1 Build Optimizations</h3>
+  <ul>
+    <li><strong>Vite build:</strong> Produces optimized, minified bundles — JS: ~255KB gzipped to ~78KB, CSS: ~42KB gzipped to ~8KB</li>
+    <li><strong>Tree shaking:</strong> Only used Lucide icons are included in the bundle</li>
+    <li><strong>Code splitting:</strong> Vite automatically splits vendor chunks</li>
+    <li><strong>CSS variables:</strong> No runtime style computation — theme switching is pure CSS</li>
+  </ul>
+
+  <h3>11.2 Runtime Optimizations</h3>
+  <ul>
+    <li><strong>Intersection Observer</strong> for scroll animations — no scroll event listeners (more performant)</li>
+    <li><strong>CountUp animation</strong> only starts when the stats section enters the viewport</li>
+    <li><strong>localStorage caching</strong> — user preferences load instantly without re-fetching</li>
+    <li><strong>Conditional rendering</strong> — mega menus, dropdowns, and modals only render when needed</li>
+    <li><strong>Google Fonts preconnect</strong> — <code>&lt;link rel="preconnect"&gt;</code> in HTML head for faster font loading</li>
+  </ul>
+
+  <h3>11.3 Bundle Size</h3>
+  <table>
+    <tr><th>Asset</th><th>Raw Size</th><th>Gzipped</th></tr>
+    <tr><td>JavaScript (index.js)</td><td>~255 KB</td><td>~78 KB</td></tr>
+    <tr><td>CSS (index.css)</td><td>~42 KB</td><td>~8 KB</td></tr>
+    <tr><td>HTML (index.html)</td><td>~0.9 KB</td><td>~0.5 KB</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>~298 KB</strong></td><td><strong>~87 KB</strong></td></tr>
+  </table>
+  <div class="success-box">
+    The total gzipped bundle is under 90KB — well within the recommended budget for fast initial load times on 3G connections.
+  </div>
+</div>
+
+<div class="page page-break">
+  <h2 id="s12">12. Improvements Over Existing Website</h2>
+  <p>The following table compares the existing MITS website with the redesigned portal:</p>
+  <table>
+    <tr><th>Feature</th><th>Existing Website</th><th>New Portal</th></tr>
+    <tr><td>Design Style</td><td>Outdated, table-based layout</td><td>Modern card-based, glassmorphism</td></tr>
+    <tr><td>Mobile Responsiveness</td><td>Not responsive</td><td>Fully responsive (mobile-first)</td></tr>
+    <tr><td>Dark Mode</td><td>Not available</td><td>Full dark/light mode with smooth transition</td></tr>
+    <tr><td>Navigation</td><td>Static top menu, hard to use</td><td>Sticky navbar with mega menu, smooth scroll</td></tr>
+    <tr><td>Search</td><td>No search functionality</td><td>Smart search with auto-suggestions</td></tr>
+    <tr><td>Personalization</td><td>Same for all users</td><td>Branch + semester dashboard, persisted</td></tr>
+    <tr><td>Announcements</td><td>Plain text list</td><td>Tagged cards with urgency flags, bookmarks</td></tr>
+    <tr><td>Syllabus Access</td><td>Buried in PDFs</td><td>Interactive accordion by branch + semester</td></tr>
+    <tr><td>Resources</td><td>Scattered across pages</td><td>Centralized, filterable resource library</td></tr>
+    <tr><td>CGPA Calculator</td><td>Not available</td><td>Full SGPA + CGPA calculator with grade input</td></tr>
+    <tr><td>Chatbot</td><td>Not available</td><td>AI rule-based assistant for common queries</td></tr>
+    <tr><td>Campus Map</td><td>Not available</td><td>Interactive campus navigator with pin tooltips</td></tr>
+    <tr><td>Academic Timeline</td><td>Not available</td><td>Visual alternating timeline with event types</td></tr>
+    <tr><td>Notifications</td><td>Not available</td><td>Bell icon with unread count and dropdown</td></tr>
+    <tr><td>Bookmarks</td><td>Not available</td><td>Save notices and resources, persisted locally</td></tr>
+    <tr><td>Animations</td><td>None</td><td>Scroll reveal, hover effects, count-up, transitions</td></tr>
+    <tr><td>Loading Speed</td><td>Slow (unoptimized)</td><td>Fast (Vite build, ~87KB gzipped)</td></tr>
+    <tr><td>Contact Form</td><td>Basic or missing</td><td>Validated form with success state</td></tr>
+    <tr><td>Floating Actions</td><td>Not available</td><td>FAB with quick links to key sections</td></tr>
+    <tr><td>Stats Display</td><td>Static text</td><td>Animated count-up on scroll</td></tr>
+  </table>
+
+  <div class="success-box">
+    <strong>Summary:</strong> The new portal adds 15+ features that were completely absent from the existing website, while dramatically improving every existing feature in terms of design, usability, and performance.
+  </div>
+</div>
+
+<div class="page page-break">
+  <h2 id="s13">13. Installation & Setup</h2>
+
+  <h3>13.1 Prerequisites</h3>
+  <ul>
+    <li>Node.js v18 or higher</li>
+    <li>npm v9 or higher</li>
+    <li>A modern web browser (Chrome, Firefox, Edge, Safari)</li>
+  </ul>
+
+  <h3>13.2 Local Development Setup</h3>
+  <div class="code-block"># Step 1: Navigate to the project folder
+cd mits-portal
+
+# Step 2: Install dependencies
+npm install
+
+# Step 3: Start the development server
+npm run dev
+
+# The app will be available at:
+# http://localhost:5173  (or 5174 if 5173 is in use)</div>
+
+  <h3>13.3 Production Build</h3>
+  <div class="code-block"># Build for production
+npm run build
+
+# Preview the production build locally
+npm run preview
+
+# Output files will be in the /dist folder</div>
+
+  <h3>13.4 Available Scripts</h3>
+  <table>
+    <tr><th>Script</th><th>Command</th><th>Description</th></tr>
+    <tr><td>Development</td><td><code>npm run dev</code></td><td>Start Vite dev server with HMR</td></tr>
+    <tr><td>Build</td><td><code>npm run build</code></td><td>Create optimized production build</td></tr>
+    <tr><td>Preview</td><td><code>npm run preview</code></td><td>Preview production build locally</td></tr>
+    <tr><td>Lint</td><td><code>npm run lint</code></td><td>Run ESLint on all source files</td></tr>
+    <tr><td>Force Dev</td><td><code>npm run dev -- --force</code></td><td>Clear Vite cache and restart</td></tr>
+  </table>
+
+  <h3>13.5 Deployment</h3>
+  <p>The built <code>/dist</code> folder can be deployed to any static hosting service:</p>
+  <ul>
+    <li><strong>Vercel:</strong> Connect GitHub repo → auto-deploy on push</li>
+    <li><strong>Netlify:</strong> Drag and drop <code>/dist</code> folder or connect repo</li>
+    <li><strong>GitHub Pages:</strong> Use <code>gh-pages</code> package with Vite base config</li>
+    <li><strong>Firebase Hosting:</strong> <code>firebase deploy</code> after <code>firebase init</code></li>
+  </ul>
+
+  <h3>13.6 Environment & Browser Support</h3>
+  <ul>
+    <li>Chrome 90+, Firefox 88+, Safari 14+, Edge 90+</li>
+    <li>Intersection Observer API (used for scroll animations) — supported in all modern browsers</li>
+    <li>CSS Custom Properties — supported in all modern browsers</li>
+    <li>CSS <code>clamp()</code> — supported in all modern browsers</li>
+  </ul>
+</div>
+
+<div class="page page-break">
+  <h2 id="s14">14. Future Enhancements</h2>
+  <p>The following features are planned for future versions of the portal:</p>
+
+  <h3>14.1 Backend Integration</h3>
+  <ul>
+    <li>Connect to a real backend API (Node.js/Express or Django) for live data</li>
+    <li>Student login with JWT authentication</li>
+    <li>Admin panel for faculty to post announcements and upload resources</li>
+    <li>Real-time notifications using WebSockets</li>
+    <li>Database integration (MongoDB or PostgreSQL) for persistent data</li>
+  </ul>
+
+  <h3>14.2 Advanced Features</h3>
+  <ul>
+    <li><strong>Real AI Chatbot:</strong> Integrate with OpenAI GPT API or Google Gemini for intelligent responses</li>
+    <li><strong>Attendance Tracker:</strong> Students can log and track their attendance per subject</li>
+    <li><strong>Assignment Tracker:</strong> Deadline reminders and submission tracking</li>
+    <li><strong>Result Portal:</strong> View semester results directly on the portal</li>
+    <li><strong>Fee Payment:</strong> Online fee payment integration</li>
+    <li><strong>Alumni Network:</strong> Connect with alumni for mentorship and placement</li>
+    <li><strong>Event Registration:</strong> Register for college events and techfests directly</li>
+    <li><strong>Push Notifications:</strong> Browser push notifications for urgent announcements</li>
+  </ul>
+
+  <h3>14.3 Technical Improvements</h3>
+  <ul>
+    <li>Convert to TypeScript for better type safety and developer experience</li>
+    <li>Add Progressive Web App (PWA) support for offline access</li>
+    <li>Implement React.lazy() and Suspense for code splitting</li>
+    <li>Add comprehensive unit and integration tests (Vitest + React Testing Library)</li>
+    <li>Implement proper SEO with React Helmet</li>
+    <li>Add i18n support for Hindi language</li>
+    <li>Implement proper error boundaries for graceful error handling</li>
+  </ul>
+
+  <h3>14.4 Content Expansion</h3>
+  <ul>
+    <li>Add all 12 branches to the Academics section (currently CSE, IT, ME)</li>
+    <li>Expand resource library with actual PDFs and notes</li>
+    <li>Add faculty profiles with photos and research publications</li>
+    <li>Add placement statistics with company-wise data and salary packages</li>
+    <li>Add research publications and patents section</li>
+    <li>Add virtual campus tour with 360° photos</li>
+  </ul>
+
+  <h2 id="s15">15. Conclusion</h2>
+  <p>The <strong>MITS Student Portal</strong> successfully addresses all the problems identified in the existing MITS website. It transforms a dated, hard-to-navigate institutional website into a <strong>modern, fast, and student-centric platform</strong> that genuinely helps students in their day-to-day academic life.</p>
+
+  <h3>Key Achievements</h3>
+  <ul>
+    <li>✅ Built a fully responsive, mobile-first design that works on all screen sizes</li>
+    <li>✅ Implemented 15+ sections covering every aspect of student needs</li>
+    <li>✅ Added 15+ features completely absent from the existing website</li>
+    <li>✅ Achieved a total gzipped bundle size of under 90KB for fast loading</li>
+    <li>✅ Implemented dark/light mode with CSS variable-based theming</li>
+    <li>✅ Built a personalized dashboard that remembers user preferences</li>
+    <li>✅ Created a functional AI chatbot for instant query resolution</li>
+    <li>✅ Implemented a dual CGPA/SGPA calculator with grade-based input</li>
+    <li>✅ Added scroll-based reveal animations for engaging user experience</li>
+    <li>✅ Built a bookmark system with localStorage persistence</li>
+  </ul>
+
+  <div class="highlight-box">
+    <strong>Final Note:</strong> This project demonstrates that a college website can be both beautiful and functional. By focusing on real student problems — finding syllabus, calculating CGPA, accessing resources, staying updated on notices — the portal delivers genuine value rather than just visual appeal. The codebase is clean, modular, and ready for real-world deployment and backend integration.
+  </div>
+
+  <hr class="divider" />
+  <div class="center">
+    <p><strong>MITS Student Portal</strong> | React + Vite | 2026</p>
+    <p>Madhav Institute of Technology & Science, Gwalior (M.P.) - 474005</p>
+    <p>Reference: <code>https://web.mitsgwalior.in</code></p>
+  </div>
+</div>
+
+</body>
+</html>

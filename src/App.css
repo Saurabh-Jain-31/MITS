@@ -151,19 +151,6 @@
 
 /* Mobile */
 .mobile-menu-btn { display: none; }
-.mobile-menu {
-  position: fixed; top: var(--nav-height); left: 0; right: 0;
-  background: var(--bg-card); border-top: 1px solid var(--border);
-  padding: 12px 24px 24px; display: flex; flex-direction: column; gap: 4px;
-  z-index: 999; box-shadow: var(--shadow-lg);
-}
-.mobile-link {
-  padding: 12px 16px; border-radius: var(--radius); font-size: 15px;
-  font-weight: 500; color: var(--text); transition: all var(--transition);
-  text-align: left; background: none; border: none; cursor: pointer;
-  font-family: inherit; width: 100%;
-}
-.mobile-link:hover { background: rgba(26,35,126,0.06); color: var(--primary); }
 
 @media (max-width: 900px) {
   .nav-links { display: none; }
@@ -1152,4 +1139,174 @@ main { padding-top: 0; }
 .date-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .date-upcoming { border-left: 4px solid var(--primary); }
 .date-completed { border-left: 4px solid var(--secondary); opacity: 0.8; }
-.date-status { font-size: 
+/* ===== ADMISSIONS PAGE ===== */
+.dates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.date-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: all var(--transition); }
+.date-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.date-completed { border-left: 3px solid #00897b; }
+.date-upcoming { border-left: 3px solid var(--primary); }
+.date-status { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; color: var(--text-muted); }
+.date-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.date-card p { font-size: 13px; color: var(--text-muted); }
+.steps-list { display: flex; flex-direction: column; gap: 0; }
+.step-item { display: grid; grid-template-columns: 48px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border-light); align-items: flex-start; }
+.step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--gradient); color: white; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; flex-shrink: 0; }
+.step-body h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.step-body p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.eligibility-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.eligibility-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+.elig-degree { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
+.eligibility-card ul { display: flex; flex-direction: column; gap: 6px; }
+.eligibility-card li { font-size: 13px; color: var(--text-muted); }
+.fee-table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); margin-bottom: 12px; }
+.fee-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fee-table th { background: var(--primary); color: white; padding: 12px 16px; text-align: left; }
+.fee-table td { padding: 11px 16px; border-bottom: 1px solid var(--border-light); color: var(--text); }
+.fee-total { font-weight: 700; color: var(--primary); }
+.fee-note { font-size: 12px; color: var(--text-muted); font-style: italic; }
+.scholarship-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.scholarship-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; text-align: center; transition: all var(--transition); }
+.scholarship-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.scholarship-card span { font-size: 28px; display: block; margin-bottom: 8px; }
+.scholarship-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.scholarship-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+@media (max-width: 900px) { .dates-grid { grid-template-columns: repeat(2, 1fr); } .eligibility-grid { grid-template-columns: repeat(2, 1fr); } .scholarship-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ===== PLACEMENTS PAGE ===== */
+.placement-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-bottom: 48px; }
+.placement-stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px 12px; text-align: center; transition: all var(--transition); }
+.placement-stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.placement-stat-card span:first-child { font-size: 26px; display: block; margin-bottom: 6px; }
+.placement-stat-card strong { display: block; font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
+.placement-stat-card span:last-child { font-size: 11px; color: var(--text-muted); }
+.placement-table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+.placement-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.placement-table th { background: var(--primary); color: white; padding: 12px 16px; text-align: left; }
+.placement-table td { padding: 11px 16px; border-bottom: 1px solid var(--border-light); color: var(--text); }
+.pkg-high { font-weight: 700; color: #00897b; }
+.rate-badge { background: rgba(0,137,123,0.1); color: #00897b; padding: 3px 10px; border-radius: 10px; font-weight: 700; font-size: 12px; }
+.recruiters-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.recruiter-chip { padding: 8px 18px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; font-size: 13px; font-weight: 600; color: var(--text); transition: all var(--transition); }
+.recruiter-chip:hover { border-color: var(--primary); color: var(--primary); background: rgba(26,35,126,0.05); }
+.tpc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tpc-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; transition: all var(--transition); }
+.tpc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.tpc-card span { font-size: 28px; display: block; margin-bottom: 10px; }
+.tpc-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.tpc-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.branch-placement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.branch-placement-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+.bp-branch { font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+.bp-rate { font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.bp-meta { display: flex; gap: 12px; font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+.bp-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.bp-fill { height: 100%; background: var(--gradient); border-radius: 3px; transition: width 1s ease; }
+@media (max-width: 1024px) { .placement-stats { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .tpc-grid { grid-template-columns: repeat(2, 1fr); } .branch-placement-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ===== RESEARCH PAGE ===== */
+.research-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-bottom: 48px; }
+.research-stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px 12px; text-align: center; transition: all var(--transition); }
+.research-stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.research-stat-card span:first-child { font-size: 26px; display: block; margin-bottom: 6px; }
+.research-stat-card strong { display: block; font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
+.research-areas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.research-area-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: all var(--transition); }
+.research-area-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+.ra-icon { font-size: 28px; display: block; margin-bottom: 8px; }
+.research-area-card h3 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.ra-dept { font-size: 11px; color: var(--primary); font-weight: 600; margin-bottom: 8px; }
+.ra-stats { display: flex; gap: 10px; font-size: 11px; color: var(--text-muted); }
+.funded-projects { display: flex; flex-direction: column; gap: 12px; }
+.funded-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: all var(--transition); }
+.funded-card:hover { box-shadow: var(--shadow-lg); }
+.funded-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+.funded-header h3 { font-size: 14px; font-weight: 700; color: var(--text); }
+.funded-amount { font-size: 14px; font-weight: 800; color: #00897b; white-space: nowrap; }
+.funded-meta { display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+.publications-list { display: flex; flex-direction: column; gap: 12px; }
+.pub-card { display: flex; gap: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: all var(--transition); }
+.pub-card:hover { box-shadow: var(--shadow-lg); }
+.pub-year { font-size: 13px; font-weight: 800; color: var(--primary); white-space: nowrap; padding-top: 2px; }
+.pub-body h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.pub-authors { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.pub-meta { display: flex; gap: 16px; font-size: 12px; flex-wrap: wrap; }
+.pub-journal { color: var(--primary); }
+.pub-impact { color: #00897b; font-weight: 600; }
+.research-centers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.research-center-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; transition: all var(--transition); }
+.research-center-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.rc-icon { font-size: 28px; display: block; margin-bottom: 8px; }
+.research-center-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.rc-dept { font-size: 12px; color: var(--primary); font-weight: 600; margin-bottom: 8px; }
+.research-center-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+@media (max-width: 1024px) { .research-stats { grid-template-columns: repeat(3, 1fr); } .research-areas-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) { .research-centers-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ===== STUDENT LIFE PAGE ===== */
+.clubs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.club-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; text-align: center; transition: all var(--transition); }
+.club-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+.club-icon { font-size: 28px; display: block; margin-bottom: 8px; }
+.club-card h3 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.club-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+.events-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.event-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; transition: all var(--transition); }
+.event-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.event-header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.event-icon { font-size: 32px; }
+.event-header h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.event-type { font-size: 12px; color: var(--primary); font-weight: 600; }
+.event-month { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--border-light); padding: 4px 10px; border-radius: 10px; }
+.event-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.hostel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.hostel-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: all var(--transition); }
+.hostel-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.hostel-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.hostel-capacity { font-size: 13px; color: var(--primary); font-weight: 600; margin-bottom: 10px; }
+.hostel-amenities { display: flex; flex-direction: column; gap: 4px; }
+.hostel-amenities li { font-size: 12px; color: var(--text-muted); }
+.sports-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.sport-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; text-align: center; transition: all var(--transition); }
+.sport-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.sport-card span { font-size: 28px; display: block; margin-bottom: 8px; }
+.sport-card h3 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.sport-card p { font-size: 12px; color: var(--text-muted); }
+@media (max-width: 1024px) { .clubs-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .clubs-grid { grid-template-columns: repeat(2, 1fr); } .events-grid { grid-template-columns: 1fr; } .hostel-grid { grid-template-columns: repeat(2, 1fr); } .sports-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ===== NOTICES PAGE ===== */
+.notices-filters { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+.filter-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.notices-list { display: flex; flex-direction: column; gap: 12px; }
+.notice-row { display: flex; align-items: flex-start; gap: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; transition: all var(--transition); }
+.notice-row:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.notice-row.urgent { border-left: 4px solid #e53935; }
+.notice-row-left { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+.notice-tag { padding: 4px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+.urgent-tag { font-size: 11px; font-weight: 700; color: #e53935; }
+.notice-row-body { flex: 1; }
+.notice-row-body h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.notice-row-body p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 8px; }
+.notice-date { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); }
+
+/* ===== CONTACT PAGE ===== */
+.contact-page-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; margin-bottom: 48px; align-items: start; }
+.contact-address-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 20px; }
+.contact-address-card h3 { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.contact-address-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+.contact-detail { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+.contact-detail a { color: var(--primary); }
+.contact-map { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); }
+.contact-page-form { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 32px; }
+.form-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 20px; }
+.contact-page-form select { padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius); font-size: 14px; background: var(--bg); color: var(--text); outline: none; width: 100%; transition: border-color var(--transition); }
+.contact-page-form select:focus { border-color: var(--primary); }
+.dept-contacts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.dept-contact-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; transition: all var(--transition); }
+.dept-contact-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.dept-contact-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.dc-person { font-size: 12px; color: var(--primary); font-weight: 600; margin-bottom: 10px; }
+.dc-detail { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.dc-detail a { color: var(--primary); }
+@media (max-width: 900px) { .contact-page-grid { grid-template-columns: 1fr; } .dept-contacts-grid { grid-template-columns: repeat(2, 1fr); } }

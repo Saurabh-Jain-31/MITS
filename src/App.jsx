@@ -1,5 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -15,22 +14,16 @@ import AdmissionsPage from './pages/AdmissionsPage';
 import ResearchPage from './pages/ResearchPage';
 import PlacementsPage from './pages/PlacementsPage';
 import StudentLifePage from './pages/StudentLifePage';
-import ContactPage from './pages/ContactPage';
 import NoticesPage from './pages/NoticesPage';
+import ContactPage from './pages/ContactPage';
 
 import './App.css';
-
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
-  return null;
-}
 
 function Layout({ children }) {
   return (
     <div className="app">
       <Navbar />
-      <main className="page-main">{children}</main>
+      <main>{children}</main>
       <Footer />
       <ChatBot />
       <FloatingActions />
@@ -42,22 +35,19 @@ export default function App() {
   return (
     <AppProvider>
       <BrowserRouter>
-        <ScrollToTop />
-        <Layout>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/academics" element={<AcademicsPage />} />
-            <Route path="/departments" element={<DepartmentsPage />} />
-            <Route path="/departments/:id" element={<DepartmentDetailPage />} />
-            <Route path="/admissions" element={<AdmissionsPage />} />
-            <Route path="/research" element={<ResearchPage />} />
-            <Route path="/placements" element={<PlacementsPage />} />
-            <Route path="/student-life" element={<StudentLifePage />} />
-            <Route path="/notices" element={<NoticesPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-          </Routes>
-        </Layout>
+        <Routes>
+          <Route path="/" element={<Layout><HomePage /></Layout>} />
+          <Route path="/about" element={<Layout><AboutPage /></Layout>} />
+          <Route path="/academics" element={<Layout><AcademicsPage /></Layout>} />
+          <Route path="/departments" element={<Layout><DepartmentsPage /></Layout>} />
+          <Route path="/departments/:id" element={<Layout><DepartmentDetailPage /></Layout>} />
+          <Route path="/admissions" element={<Layout><AdmissionsPage /></Layout>} />
+          <Route path="/research" element={<Layout><ResearchPage /></Layout>} />
+          <Route path="/placements" element={<Layout><PlacementsPage /></Layout>} />
+          <Route path="/student-life" element={<Layout><StudentLifePage /></Layout>} />
+          <Route path="/notices" element={<Layout><NoticesPage /></Layout>} />
+          <Route path="/contact" element={<Layout><ContactPage /></Layout>} />
+        </Routes>
       </BrowserRouter>
     </AppProvider>
   );
